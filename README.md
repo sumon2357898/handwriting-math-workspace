@@ -1,2 +1,41 @@
-# handwriting-math-workspace
-手写数学工作台 · 函数绘图与智能解方程 | Handwriting Math Workspace for function plotting and smart equation solving
+# 手写数学工作台 · 函数绘图与智能解方程
+
+一个纯前端的手写数学交互工作台，支持：
+
+- **手写输入** → AI 识别数学表达式（需配置 Gemini API Key）
+- **显式函数绘图**（如 `y = x^2 - 4`、`sin(x)`）
+- **单变量方程求解**（解析 + 数值高精度，支持一次/二次/超越方程）
+- **隐式曲线**（Marching Squares，如 `x^2 + y^2 = 16`）
+- 交互式坐标系：拖拽、滚轮缩放、关键点吸附、零点/极值标注
+
+## 在线体验
+
+直接打开仓库中的 [`index.html`](./index.html) 即可在浏览器运行（本地打开或部署到 GitHub Pages）。
+
+## 使用说明
+
+1. 在左侧手写板直接书写函数或方程（支持画笔 / 橡皮 / 撤销 / 清空）
+2. 停笔约 1.2 秒后自动识别，或点击「立即识别」
+3. 也可直接在下方输入框编辑表达式后点击「绘图 / 求解」
+4. 右侧坐标系会实时绘制曲线，方程会显示求解结果与交点
+
+### 手写识别配置（可选）
+
+文件中 `apiKey` 目前为空。如需启用 Gemini Vision 手写识别，请在代码中填入你的 Google AI Studio API Key：
+
+```js
+const apiKey = 'YOUR_GEMINI_API_KEY';
+```
+
+不配置 API Key 时，仍可手动在文本框输入表达式进行绘图与求解。
+
+## 技术特点
+
+- 纯 JavaScript 实现的数学表达式解析器（支持隐式乘法、幂、初等函数、π/e）
+- 智能意图分类：函数 / 方程 / 隐式曲线
+- 一元一次、二次方程解析求解 + 通用数值求根
+- 高分屏 Canvas 渲染 + 触控友好
+
+## License
+
+MIT
